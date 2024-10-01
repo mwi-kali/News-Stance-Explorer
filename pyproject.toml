@@ -1,0 +1,45 @@
+[project]
+name = "news-stance-explorer"
+version = "1.0.0"
+description = "Stance of reader comments toward a claim on the ARC corpus, with leakage checks on the split, word overlap and sentence embedding features, four models compared, controlled experiments on what the model reads and an error analysis."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Sharleen Mwikali Muoki" }]
+dependencies = [
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1",
+    "matplotlib>=3.9",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.14",
+    "seaborn>=0.13",
+    "sentence-transformers>=3.1",
+    "threadpoolctl>=3.5",
+    "torch>=2.4",
+    "transformers>=4.44",
+]
+
+[tool.uv]
+package = false
+dev-dependencies = [
+    "pre-commit>=3.8",
+    "ruff>=0.6",
+]
+exclude-newer = "2024-09-28T00:00:00Z"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+no-sections = true
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/**" = ["S101"]
